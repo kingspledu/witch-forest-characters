@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Character Consistency — The Witch's Forest and the Seven Letter Stones</title>
+  <style>
+    :root {
+      --bg: #fdfaf3;
+      --surface: #ffffff;
+      --border: #e6dac6;
+      --ink: #2c241d;
+      --muted: #6e6053;
+      --accent: #d95f43;
+      --accent-soft: #fff0eb;
+      --rescue: #2a7b5f;
+      --rescue-bg: #e7f6ef;
+      --captured: #6d4ca8;
+      --captured-bg: #f1ecfb;
+      --witch: #3a5f3c;
+      --witch-bg: #eaf2e9;
+      --gold: #d99b1e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Segoe UI", system-ui, -apple-system, sans-serif;
+      background:
+        linear-gradient(to right, rgba(220,206,184,0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(220,206,184,0.22) 1px, transparent 1px),
+        var(--bg);
+      background-size: 28px 28px;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    header {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 36px 24px 20px;
+      border-bottom: 2px solid var(--border);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 3.6vw, 40px);
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .stat-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+    h2 {
+      margin: 34px 0 14px;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 16px rgba(44,36,29,0.05);
+    }
+    .card.hidden { display: none; }
+    .sheet-wrap {
+      background: #f8f3e8;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .sheet-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .witch-placeholder {
+      padding: 20px;
+      text-align: center;
+      color: var(--witch);
+      background: linear-gradient(135deg, #271f3b, #1d3528);
+      color: #f3ecff;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: default;
+    }
+    .witch-placeholder .emoji { font-size: 46px; }
+    .witch-placeholder small { opacity: 0.85; font-size: 12px; max-width: 280px; }
+    .card-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .char-name { font-size: 18px; font-weight: 800; }
+    .char-name span { font-size: 14px; font-weight: 500; color: var(--muted); margin-left: 4px; }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge.rescue { background: var(--rescue-bg); color: var(--rescue); }
+    .badge.captured { background: var(--captured-bg); color: var(--captured); }
+    .badge.witch { background: var(--witch-bg); color: var(--witch); }
+    .meta { font-size: 13px; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; }
+    .token-box {
+      background: #faf6ee;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: #3f352b;
+      line-height: 1.45;
+      flex: 1;
+    }
+    .copy-btn {
+      align-self: flex-start;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn:hover { opacity: 0.92; }
+
+    /* Height Chart */
+    .height-panel {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .height-row {
+      display: grid;
+      grid-template-columns: 110px 1fr 64px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      font-size: 14px;
+    }
+    .bar-track {
+      height: 24px;
+      background: #f3ece0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      padding-left: 10px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .bar-fill.rescue { background: linear-gradient(90deg, #2a7b5f, #49a585); }
+    .bar-fill.captured { background: linear-gradient(90deg, #6d4ca8, #9476cc); }
+
+    /* Stones */
+    .stones-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      align-items: center;
+    }
+    .stone {
+      height: 76px;
+      min-width: 68px;
+      padding: 0 18px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #fff9ea, #e9dcc2);
+      border: 2.5px solid #bfa77d;
+      box-shadow: 0 4px 12px rgba(217,155,30,0.22), inset 0 2px 4px #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 900;
+      color: #b87e0e;
+      letter-spacing: 0.04em;
+    }
+    .stone.mas {
+      min-width: 148px;
+      height: 88px;
+      border-color: #d99b1e;
+      background: linear-gradient(145deg, #fff3cc, #e8d29c);
+      font-size: 32px;
+    }
+
+    /* Backgrounds */
+    .bg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .bg-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 13px;
+    }
+    .bg-card h3 { margin: 0 0 6px; font-size: 14px; color: var(--accent); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(20,16,12,0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 999;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; border-radius: 12px; background: #fff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Character Consistency Bible</div>
+    <h1>The Witch's Forest &amp; the Seven Letter Stones</h1>
+    <p class="subtitle">캐릭터 일관성 고정 페이지 · 7명 치비 시트 + 오즈의 마법사풍 마녀 + 7개 글자 돌(C·H·R·I·S·T·MAS) + 핵심 배경 5종</p>
+    <div class="stats">
+      <div class="stat-pill">등장인물: 8명 (아이들 7 + 마녀 1)</div>
+      <div class="stat-pill">분량: 80문장 · 80장면 (2×2 시트 20장)</div>
+      <div class="stat-pill">난이도: AR 4.0 (My Weird School #14 · 1/9)</div>
+      <div class="stat-pill">화풍: 치비 애니 · 16:9 · 우측 14% 워터마크 격리</div>
+    </div>
+  </header>
+
+  <main>
+    <h2>1. 캐릭터 시트 &amp; 고정 프롬프트 토큰</h2>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">전체 (8)</button>
+      <button class="filter-btn" data-filter="Rescue Team">구출 팀 (4)</button>
+      <button class="filter-btn" data-filter="Captured Team">잡힌 팀 (3)</button>
+      <button class="filter-btn" data-filter="Antagonist">마녀 (1)</button>
+    </div>
+    <section class="grid" id="charGrid"></section>
+
+    <h2>2. 키 비교 라인업 (내림차순 148cm → 128cm)</h2>
+    <section class="height-panel" id="heightPanel"></section>
+
+    <h2>3. 마법의 7개 글자 돌 (C · H · R · I · S · T · MAS)</h2>
+    <section class="stones-row">
+      <div class="stone">C</div>
+      <div class="stone">H</div>
+      <div class="stone">R</div>
+      <div class="stone">I</div>
+      <div class="stone">S</div>
+      <div class="stone">T</div>
+      <div class="stone mas">MAS</div>
+      <div style="font-size:13px; color:#6e6053; max-width:340px;">
+        <strong>코믹 포인트:</strong> 원래는 7개 돌로 <em>CHRISTMAS</em>를 완성해야 하는데, 마지막 돌 <strong>MAS</strong> 하나만 유독 세 글자가 통통하게 새겨져 있어 아이들이 투덜대고 같이 밀어 끼우는 핵심 소품입니다.
+      </div>
+    </section>
+
+    <h2>4. 핵심 배경 바이블 (5곳)</h2>
+    <section class="bg-grid" id="bgGrid"></section>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightboxImg" src="" alt="Character Sheet Preview" />
+  </div>
+
+  <script>
+    const DATA = {
+      characters: [
+        { id:"hanbyeol", name:"Hanbyeol", name_ko:"한별", team:"Captured Team", height_cm:148, age:10, sheet:"assets/characters/hanbyeol.png", prompt_token:"Hanbyeol (10yo Korean girl, TALLEST kid 148cm, long straight dark brown hair parted softly with no blunt bangs, cream-and-heather-gray striped button cardigan over soft white tee, loose cream white pants, white socks, gentle big round warm brown chibi eyes)" },
+        { id:"soyoon", name:"Soyoon", name_ko:"소윤", team:"Rescue Team", height_cm:142, age:10, sheet:"assets/characters/soyoon.png", prompt_token:"Soyoon (10yo Korean girl, 142cm, long straight dark brown hair parted near center with wispy strands, white short-sleeve tee with colorful blue grid beach print showing green palm trees, white seashells, coral starfish and 'GOL DEN JOE', relaxed light-blue denim pants, white socks, big round warm brown chibi eyes)" },
+        { id:"hyowon", name:"Hyowon", name_ko:"효원", team:"Rescue Team", height_cm:140, age:8, sheet:"assets/characters/hyowon.png", prompt_token:"Hyowon (8yo Korean boy, 140cm, short neat dark brown bowl-cut hair with bangs, heather gray sweatshirt with tiny 'MONTERS' text over dark navy hem layer, charcoal jogger pants, dark socks, bright joyful warm brown chibi eyes)" },
+        { id:"sihyeok", name:"Sihyeok", name_ko:"시혁", team:"Captured Team", height_cm:136, age:9, sheet:"assets/characters/sihyeok.png", prompt_token:"Sihyeok (9yo Korean boy, 136cm, messy dark brown hair, thick black rounded glasses, gray 'LET'S GO FISHING' bear graphic sweatshirt over dark navy hem layer, matching gray sweatpants, dark socks, curious warm brown chibi eyes behind glasses)" },
+        { id:"seohyeon", name:"Seohyeon", name_ko:"서현", team:"Captured Team", height_cm:133, age:9, sheet:"assets/characters/seohyeon.png", prompt_token:"Seohyeon (9yo Korean girl, 133cm, long dark brown wavy-straight hair with side-swept bangs, heather gray 'GAP' t-shirt, dark navy relaxed pants, gray socks, sweet big round warm brown chibi eyes)" },
+        { id:"mingeon", name:"Mingeon", name_ko:"민건", team:"Rescue Team", height_cm:130, age:8, sheet:"assets/characters/mingeon.png", prompt_token:"Mingeon (8yo Korean boy, 130cm, tousled wavy dark brown hair, dark navy crewneck sweatshirt, tan corduroy straight pants, red slip-on shoes, confident cheeky warm brown chibi eyes)" },
+        { id:"yoonwoo", name:"Yoonwoo", name_ko:"윤우", team:"Rescue Team", height_cm:128, age:8, sheet:"assets/characters/yoonwoo.png", prompt_token:"Yoonwoo (8yo Korean boy, shortest kid 128cm, short straight dark brown hair with soft bangs, emerald green zip-up tracksuit jacket with red piping and small red watermelon patch over white tee, matching green tracksuit pants with red cuffs, barefoot, shy expressive warm brown chibi eyes)" },
+        { id:"witch", name:"The Witch", name_ko:"마녀", team:"Antagonist", height_cm:175, age:null, sheet:null, prompt_token:"Wizard-of-Oz-style Wicked Witch rendered in the exact same cute chibi anime style (tall pointy crooked black witch hat, soft pastel-emerald greenish skin, dramatic sweeping black-and-deep-purple cloak with high collar, crooked wooden magic broomstick, expressive theatrical green-yellow eyes, comical villain energy, never gore or scary horror)" }
+      ],
+      backgrounds: {
+        "village_trail": "Cozy snowy Korean storybook village edge at golden winter afternoon, wooden trailhead signboard, twinkling warm string lights on cottages, frosted pine trees.",
+        "pine_forest": "Bright sunlit winter pine forest dusted with fluffy white snow, mossy rocks, winding footpath, comical fallen snow piles, warm sky peeking through pine branches.",
+        "foggy_witch_forest": "Deep misty twilight forest with swirling pale-purple and teal fog, twisted snowy pine trees, eerie-cute glowing mushrooms, theatrical Wizard-of-Oz mood (mysterious yet kid-friendly).",
+        "barrier_clearing": "Round snowy clearing inside the foggy witch forest surrounded by giant crooked trees, a translucent icy-purple sparkling magic dome trapping Hanbyeol, Sihyeok, and Seohyeon.",
+        "christmas_clearing": "Magical glowing forest clearing bursting with golden light as all 7 stones snap together, swirling purple fog dissolving into dazzling starry blue winter sky with huge fluffy falling snowflakes."
+      }
+    };
+
+    const grid = document.getElementById('charGrid');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    function teamClass(team) {
+      if (team === 'Rescue Team') return 'rescue';
+      if (team === 'Captured Team') return 'captured';
+      return 'witch';
+    }
+
+    DATA.characters.forEach(c => {
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.dataset.team = c.team;
+      const media = c.sheet
+        ? `<div class="sheet-wrap" onclick="openLightbox('${c.sheet}')"><img src="${c.sheet}" alt="${c.name} character sheet" loading="lazy"/></div>`
+        : `<div class="sheet-wrap"><div class="witch-placeholder"><div class="emoji">🧙‍♀️</div><strong>오즈의 마법사풍 치비 마녀</strong><small>삽화 생성 시 단독 치비 시트를 먼저 고정하거나 아래 토큰으로 일관 적용</small></div></div>`;
+      card.innerHTML = `
+        ${media}
+        <div class="card-body">
+          <div class="card-head">
+            <div class="char-name">${c.name}<span>(${c.name_ko})</span></div>
+            <span class="badge ${teamClass(c.team)}">${c.team === 'Rescue Team' ? '구출 팀' : c.team === 'Captured Team' ? '잡힌 팀' : '마녀'}</span>
+          </div>
+          <div class="meta">
+            <span>📏 키: <strong>${c.height_cm} cm</strong>${c.id === 'mingeon' || c.id === 'yoonwoo' ? ' (추정)' : ''}</span>
+            <span>🎂 나이: <strong>${c.age ? c.age + '세' : '비밀'}</strong></span>
+          </div>
+          <div class="token-box">${c.prompt_token}</div>
+          <button class="copy-btn" onclick="copyText(this, ${JSON.stringify(c.prompt_token).replace(/"/g, '&quot;')})">프롬프트 토큰 복사</button>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightbox.classList.add('open');
+    }
+
+    function copyText(btn, text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = '복사 완료!';
+        setTimeout(() => btn.textContent = old, 1200);
+      });
+    }
+
+    // Filters
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.card').forEach(card => {
+          card.classList.toggle('hidden', f !== 'all' && card.dataset.team !== f);
+        });
+      });
+    });
+
+    // Height Chart (kids only, descending)
+    const heightPanel = document.getElementById('heightPanel');
+    const kids = DATA.characters.filter(c => c.team !== 'Antagonist').sort((a, b) => b.height_cm - a.height_cm);
+    kids.forEach(c => {
+      const pct = Math.round(((c.height_cm - 100) / 55) * 100);
+      const row = document.createElement('div');
+      row.className = 'height-row';
+      row.innerHTML = `
+        <div><strong>${c.name}</strong> (${c.name_ko})</div>
+        <div class="bar-track"><div class="bar-fill ${teamClass(c.team)}" style="width:${pct}%">${c.team === 'Rescue Team' ? '구출' : '잡힘'}</div></div>
+        <div style="text-align:right; font-weight:700;">${c.height_cm} cm</div>
+      `;
+      heightPanel.appendChild(row);
+    });
+
+    // Backgrounds
+    const bgGrid = document.getElementById('bgGrid');
+    const bgLabels = {
+      village_trail: '1. 마을 어귀 (발단)',
+      pine_forest: '2. 햇살 소나무 숲 (탐색)',
+      foggy_witch_forest: '3. 보라색 안개 숲 (마녀 등장)',
+      barrier_clearing: '4. 마법 장벽 공터 (위기·절정)',
+      christmas_clearing: '5. 눈 내리는 기적의 공터 (결말)'
+    };
+    Object.entries(DATA.backgrounds).forEach(([k, v]) => {
+      const el = document.createElement('div');
+      el.className = 'bg-card';
+      el.innerHTML = `<h3>${bgLabels[k] || k}</h3><p style="margin:0; color:#5a4d41;">${v}</p>`;
+      bgGrid.appendChild(el);
+    });
+  </script>
+</body>
+</html>

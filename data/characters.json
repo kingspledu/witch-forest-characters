@@ -1,0 +1,103 @@
+{
+  "style_master": "Cute 2.5-to-3-head-tall chibi anime picture-book illustration style matching the reference character sheets exactly. Clean dark brown line art, soft warm cel shading, glossy hair highlights, rosy peach cheek blush with tiny diagonal hash marks, expressive large warm brown chibi eyes, rich cozy storybook lighting.",
+  "characters": [
+    {
+      "id": "hanbyeol",
+      "name": "Hanbyeol",
+      "name_ko": "한별",
+      "team": "Captured Team",
+      "height_cm": 148,
+      "sheet": "assets/characters/hanbyeol.png",
+      "age": 10,
+      "gender": "girl",
+      "prompt_token": "Hanbyeol (10yo Korean girl, TALLEST kid 148cm, long straight dark brown hair parted softly with no blunt bangs, cream-and-heather-gray striped button cardigan over soft white tee, loose cream white pants, white socks, gentle big round warm brown chibi eyes)"
+    },
+    {
+      "id": "soyoon",
+      "name": "Soyoon",
+      "name_ko": "소윤",
+      "team": "Rescue Team",
+      "height_cm": 142,
+      "sheet": "assets/characters/soyoon.png",
+      "age": 10,
+      "gender": "girl",
+      "prompt_token": "Soyoon (10yo Korean girl, 142cm, long straight dark brown hair parted near center with wispy strands, white short-sleeve tee with colorful blue grid beach print showing green palm trees, white seashells, coral starfish and 'GOL DEN JOE', relaxed light-blue denim pants, white socks, big round warm brown chibi eyes)"
+    },
+    {
+      "id": "hyowon",
+      "name": "Hyowon",
+      "name_ko": "효원",
+      "team": "Rescue Team",
+      "height_cm": 140,
+      "sheet": "assets/characters/hyowon.png",
+      "age": 8,
+      "gender": "boy",
+      "prompt_token": "Hyowon (8yo Korean boy, 140cm, short neat dark brown bowl-cut hair with bangs, heather gray sweatshirt with tiny 'MONTERS' text over dark navy hem layer, charcoal jogger pants, dark socks, bright joyful warm brown chibi eyes)"
+    },
+    {
+      "id": "sihyeok",
+      "name": "Sihyeok",
+      "name_ko": "시혁",
+      "team": "Captured Team",
+      "height_cm": 136,
+      "sheet": "assets/characters/sihyeok.png",
+      "age": 9,
+      "gender": "boy",
+      "prompt_token": "Sihyeok (9yo Korean boy, 136cm, messy dark brown hair, thick black rounded glasses, gray 'LET'S GO FISHING' bear graphic sweatshirt over dark navy hem layer, matching gray sweatpants, dark socks, curious warm brown chibi eyes behind glasses)"
+    },
+    {
+      "id": "seohyeon",
+      "name": "Seohyeon",
+      "name_ko": "서현",
+      "team": "Captured Team",
+      "height_cm": 133,
+      "sheet": "assets/characters/seohyeon.png",
+      "age": 9,
+      "gender": "girl",
+      "prompt_token": "Seohyeon (9yo Korean girl, 133cm, long dark brown wavy-straight hair with side-swept bangs, heather gray 'GAP' t-shirt, dark navy relaxed pants, gray socks, sweet big round warm brown chibi eyes)"
+    },
+    {
+      "id": "mingeon",
+      "name": "Mingeon",
+      "name_ko": "민건",
+      "team": "Rescue Team",
+      "height_cm": 130,
+      "sheet": "assets/characters/mingeon.png",
+      "age": 8,
+      "gender": "boy",
+      "prompt_token": "Mingeon (8yo Korean boy, 130cm, tousled wavy dark brown hair, dark navy crewneck sweatshirt, tan corduroy straight pants, red slip-on shoes, confident cheeky warm brown chibi eyes)"
+    },
+    {
+      "id": "yoonwoo",
+      "name": "Yoonwoo",
+      "name_ko": "윤우",
+      "team": "Rescue Team",
+      "height_cm": 128,
+      "sheet": "assets/characters/yoonwoo.png",
+      "age": 8,
+      "gender": "boy",
+      "prompt_token": "Yoonwoo (8yo Korean boy, shortest kid 128cm, short straight dark brown hair with soft bangs, emerald green zip-up tracksuit jacket with red piping and small red watermelon patch over white tee, matching green tracksuit pants with red cuffs, barefoot, shy expressive warm brown chibi eyes)"
+    },
+    {
+      "id": "witch",
+      "name": "The Witch",
+      "name_ko": "마녀",
+      "team": "Antagonist",
+      "height_cm": 175,
+      "sheet": null,
+      "age": null,
+      "gender": "female",
+      "prompt_token": "Wizard-of-Oz-style Wicked Witch rendered in the exact same cute chibi anime style (tall pointy crooked black witch hat, soft pastel-emerald greenish skin, dramatic sweeping black-and-deep-purple cloak with high collar, crooked wooden magic broomstick, expressive theatrical green-yellow eyes, comical villain energy, never gore or scary horror)"
+    }
+  ],
+  "props": {
+    "letter_stones": "7 glowing magic puzzle stones carved from smooth pale-cream ancient stone with golden engraved letters and jigsaw notches along the edges: six square stones ('C', 'H', 'R', 'I', 'S', 'T') and one extra-large chunky rectangular stone ('MAS'). Together they snap into a golden glowing puzzle reading 'CHRISTMAS'."
+  },
+  "backgrounds": {
+    "village_trail": "Cozy snowy Korean storybook village edge at golden winter afternoon, wooden trailhead signboard, twinkling warm string lights on cottages, frosted pine trees.",
+    "pine_forest": "Bright sunlit winter pine forest dusted with fluffy white snow, mossy rocks, winding footpath, comical fallen snow piles, warm sky peeking through pine branches.",
+    "foggy_witch_forest": "Deep misty twilight forest with swirling pale-purple and teal fog, twisted snowy pine trees, eerie-cute glowing mushrooms, theatrical Wizard-of-Oz mood (mysterious yet kid-friendly).",
+    "barrier_clearing": "Round snowy clearing inside the foggy witch forest surrounded by giant crooked trees, a translucent icy-purple sparkling magic dome trapping Hanbyeol, Sihyeok, and Seohyeon.",
+    "christmas_clearing": "Magical glowing forest clearing bursting with golden light as all 7 stones snap together, swirling purple fog dissolving into dazzling starry blue winter sky with huge fluffy falling snowflakes."
+  }
+}
