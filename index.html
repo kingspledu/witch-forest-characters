@@ -260,17 +260,27 @@
     }
     .bg-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 18px;
     }
     .bg-card {
       background: var(--surface);
       border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 15px;
+      border-radius: 16px;
+      overflow: hidden;
       font-size: 13px;
+      box-shadow: 0 4px 16px rgba(44,36,29,0.05);
     }
-    .bg-card h3 { margin: 0 0 6px; font-size: 14px; color: var(--accent); }
+    .bg-card img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+      cursor: zoom-in;
+      border-bottom: 1px solid var(--border);
+    }
+    .bg-card-body { padding: 14px 16px; }
+    .bg-card h3 { margin: 0 0 6px; font-size: 15px; color: var(--accent); }
     .spec-box {
       background: var(--surface);
       border: 1.5px solid var(--border);
@@ -323,6 +333,9 @@
     <section class="grid" id="charGrid"></section>
 
     <h2>3. 마법의 7개 글자 돌 (C · H · R · I · S · T · MAS)</h2>
+    <div class="lineup-card" onclick="openLightbox('assets/props/letter_stones.png')">
+      <img src="assets/props/letter_stones.png" alt="Magic Letter Stones Prop Reference Sheet" loading="lazy" />
+    </div>
     <section class="stones-row">
       <div class="stone">C</div>
       <div class="stone">H</div>
@@ -408,7 +421,8 @@
       Object.entries(DATA.backgrounds).forEach(([k, v]) => {
         const el = document.createElement('div');
         el.className = 'bg-card';
-        el.innerHTML = `<h3>${bgLabels[k] || k}</h3><p style="margin:0; color:#5a4d41;">${v}</p>`;
+        const imgSrc = `assets/backgrounds/${k}.png`;
+        el.innerHTML = `<img src="${imgSrc}" alt="${bgLabels[k] || k}" loading="lazy" onclick="openLightbox('${imgSrc}')" /><div class="bg-card-body"><h3>${bgLabels[k] || k}</h3><p style="margin:0; color:#5a4d41;">${v}</p></div>`;
         bgGrid.appendChild(el);
       });
 
